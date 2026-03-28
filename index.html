@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Terroir Azilal - Cooperative specializing in pure wildflower honey and premium saffron from the Atlas Mountains, Morocco.">
+    <title>Terroir Azilal | Miel & Safran d'Exception</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ============================================
+           CSS VARIABLES & RESET
+        ============================================ */
+        :root {
+            --color-primary: #D4AF37;
+            --color-secondary: #B76E2E;
+            --color-brown: #5C3B1F;
+            --color-cream: #FDF8F0;
+            --color-green: #2C5F2D;
+            --color-dark: #1a1a1a;
+            --color-text: #333333;
+            --color-text-light: #666666;
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'Lato', 'Segoe UI', sans-serif;
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background-color: var(--color-cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        picture {
+            display: block;
+            width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+        ============================================ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--color-brown);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--color-text-light);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 768px) {
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.95rem;
+            }
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        /* ============================================
+           HEADER & NAVIGATION
+        ============================================ */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(253, 248, 240, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--color-primary);
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-brown);
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--color-brown);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--color-brown);
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: var(--color-cream);
+            padding: 20px;
+            box-shadow: var(--shadow-soft);
+            z-index: 999;
+            max-height: calc(100vh - 70px);
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mobile-nav a {
+            display: block;
+            padding: 15px 0;
+            color: var(--color-brown);
+            font-weight: 500;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* ============================================
+           HERO SECTION
+        ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)),
+                        url('https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=1920&q=80') center/cover no-repeat;
+            padding: 120px 20px 80px;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            color: white;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--color-primary);
+            color: var(--color-primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--color-primary);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            margin-bottom: 35px;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* ============================================
+           PRODUCTS SECTION
+        ============================================ */
+        .products {
+            padding: 100px 20px;
+            background: white;
+        }
+
+        @media (max-width: 768px) {
+            .products {
+                padding: 60px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products {
+                padding: 50px 12px;
+            }
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .product-card {
+            background: var(--color-cream);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-image {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--color-green);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .product-content {
+            padding: 30px;
+        }
+
+        .product-title {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            color: var(--color-brown);
+            margin-bottom: 10px;
+        }
+
+        .product-description {
+            color: var(--color-text-light);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .product-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .product-footer .btn {
+                width: 100%;
+            }
+        }
+
+        .product-price {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        .product-price span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--color-text-light);
+        }
+
+        /* Why Choose Us */
+        .why-us {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--color-brown) 0%, #3d2513 100%);
+        }
+
+        @media (max-width: 768px) {
+            .why-us {
+                padding: 60px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .why-us {
+                padding: 50px 12px;
+            }
+        }
+
+        .why-us .section-title {
+            color: white;
+        }
+
+        .why-us .section-subtitle {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--color-primary);
+        }
+
+        .feature-title {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .feature-text {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+        }
+
+        /* ============================================
+           ABOUT SECTION
+        ============================================ */
+        .about {
+            padding: 100px 20px;
+            background: var(--color-cream);
+        }
+
+        @media (max-width: 768px) {
+            .about {
+                padding: 60px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about {
+                padding: 50px 12px;
+            }
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--color-primary);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .about-content h2 {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: var(--color-brown);
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: var(--color-text-light);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .about-stats {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        .quote-box {
+            background: white;
+            padding: 25px 30px;
+            border-left: 4px solid var(--color-primary);
+            border-radius: 0 15px 15px 0;
+            margin-top: 30px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .quote-text {
+            font-style: italic;
+            color: var(--color-brown);
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+
+        .quote-author {
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        /* ============================================
+           TESTIMONIALS SECTION
+        ============================================ */
+        .testimonials {
+            padding: 100px 20px;
+            background: white;
+        }
+
+        @media (max-width: 768px) {
+            .testimonials {
+                padding: 60px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .testimonials {
+                padding: 50px 12px;
+            }
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .testimonial-card {
+            background: var(--color-cream);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .testimonial-stars {
+            color: var(--color-primary);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            color: var(--color-text);
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--color-primary);
+        }
+
+        .testimonial-avatar-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--color-primary);
+        }
+
+        .testimonial-info h4 {
+            color: var(--color-brown);
+            font-weight: 600;
+        }
+
+        .testimonial-info span {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+        }
+
+        /* ============================================
+           CONTACT SECTION
+        ============================================ */
+        .contact {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, var(--color-cream) 0%, #f5efe5 100%);
+        }
+
+        @media (max-width: 768px) {
+            .contact {
+                padding: 60px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact {
+                padding: 50px 12px;
+            }
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        .contact-info h2 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--color-brown);
+            margin-bottom: 20px;
+        }
+
+        .contact-info > p {
+            color: var(--color-text-light);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-item i {
+            width: 45px;
+            height: 45px;
+            background: var(--color-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 480px) {
+            .contact-item {
+                gap: 12px;
+                margin-bottom: 15px;
+            }
+
+            .contact-item i {
+                width: 40px;
+                height: 40px;
+                font-size: 0.9rem;
+            }
+        }
+
+        .contact-item-text h4 {
+            color: var(--color-brown);
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .contact-item-text p {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: var(--color-brown);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--color-primary);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .social-links {
+                gap: 12px;
+            }
+
+            .social-links a {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        @media (max-width: 768px) {
+            .contact-form {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-form {
+                padding: 20px 15px;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--color-brown);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e8e0d5;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--color-cream);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: white;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        @media (max-width: 768px) {
+            .form-group input,
+            .form-group textarea {
+                padding: 12px 14px;
+                font-size: 0.95rem;
+            }
+
+            .form-group textarea {
+                min-height: 100px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-group input,
+            .form-group textarea {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+        }
+
+        .form-success {
+            display: none;
+            background: rgba(44, 95, 45, 0.1);
+            border: 1px solid var(--color-green);
+            color: var(--color-green);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-success.show {
+            display: block;
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        footer {
+            background: var(--color-brown);
+            color: white;
+            padding: 60px 20px 30px;
+        }
+
+        @media (max-width: 768px) {
+            footer {
+                padding: 40px 15px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            footer {
+                padding: 30px 12px 15px;
+            }
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto 40px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                text-align: center;
+            }
+        }
+
+        .footer-about .logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-about .logo-text {
+            color: white;
+        }
+
+        .footer-about .logo-icon {
+            color: var(--color-primary);
+        }
+
+        .footer-about p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-about .logo {
+                justify-content: center;
+            }
+
+            .footer-about p {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-about .logo {
+                margin-bottom: 15px;
+            }
+
+            .footer-about p {
+                font-size: 0.9rem;
+                margin-bottom: 15px;
+            }
+        }
+
+        .footer-links h4 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--color-primary);
+        }
+
+        .footer-links ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255,255,255,0.7);
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 480px) {
+            .footer-links h4 {
+                font-size: 1rem;
+                margin-bottom: 15px;
+            }
+
+            .footer-links ul li {
+                margin-bottom: 10px;
+            }
+
+            .footer-links ul li a {
+                font-size: 0.9rem;
+            }
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-soft);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--color-secondary);
+            transform: translateY(-3px);
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+        ============================================ */
+        
+        /* Large Tablets (1024px and below) */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: clamp(2rem, 5vw, 3rem);
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Tablets (992px and below) */
+        @media (max-width: 992px) {
+            .header-container {
+                padding: 12px 15px;
+            }
+            
+            .logo-text {
+                font-size: 1.2rem;
+            }
+            
+            .logo-tagline {
+                display: none;
+            }
+            
+            .nav-links {
+                gap: 25px;
+            }
+            
+            .hero {
+                padding: 100px 15px 60px;
+            }
+            
+            .hero-badge {
+                font-size: 0.8rem;
+                padding: 6px 16px;
+            }
+            
+            .hero h1 {
+                margin-bottom: 15px;
+            }
+            
+            .hero-subtitle {
+                margin-bottom: 25px;
+            }
+            
+            .hero-buttons {
+                gap: 15px;
+            }
+            
+            .products {
+                padding: 60px 15px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+            
+            .product-image {
+                height: 220px;
+            }
+            
+            .product-content {
+                padding: 20px;
+            }
+            
+            .product-title {
+                font-size: 1.3rem;
+            }
+            
+            .product-price {
+                font-size: 1.2rem;
+            }
+            
+            .why-us {
+                padding: 60px 15px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .feature-item {
+                padding: 20px;
+            }
+            
+            .about {
+                padding: 60px 15px;
+            }
+            
+            .about-grid {
+                gap: 40px;
+            }
+            
+            .about-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .about-stats {
+                gap: 30px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .testimonials {
+                padding: 60px 15px;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+            
+            .contact {
+                padding: 60px 15px;
+            }
+            
+            .contact-grid {
+                gap: 40px;
+            }
+            
+            .contact-form {
+                padding: 30px;
+            }
+            
+            .footer {
+                padding: 40px 15px 20px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+        }
+
+        /* Mobile Navigation / Large Phones (768px and below) */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .logo-text {
+                font-size: 1.1rem;
+            }
+            
+            .logo-icon {
+                font-size: 1.6rem;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 90px 15px 50px;
+            }
+            
+            .hero-badge {
+                font-size: 0.75rem;
+                padding: 5px 14px;
+                margin-bottom: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+                line-height: 1.3;
+            }
+            
+            .hero-subtitle {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                gap: 12px;
+            }
+            
+            .hero-buttons .btn {
+                width: 100%;
+                padding: 12px 24px;
+                font-size: 0.95rem;
+            }
+            
+            .hero-scroll {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+                margin-bottom: 0.8rem;
+            }
+            
+            .section-subtitle {
+                font-size: 0.95rem;
+                margin-bottom: 2rem;
+                padding: 0 10px;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .product-image {
+                height: 250px;
+            }
+            
+            .product-content {
+                padding: 25px;
+            }
+            
+            .product-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .product-footer .btn {
+                width: 100%;
+            }
+            
+            .feature-icon {
+                width: 65px;
+                height: 65px;
+                font-size: 1.6rem;
+            }
+            
+            .feature-title {
+                font-size: 1.1rem;
+            }
+            
+            .about-grid {
+                gap: 30px;
+            }
+            
+            .about-image {
+                border-radius: 15px;
+            }
+            
+            .about-image img {
+                border-radius: 15px;
+            }
+            
+            .about-content h2 {
+                font-size: 1.5rem;
+            }
+            
+            .about-content p {
+                font-size: 0.95rem;
+                margin-bottom: 15px;
+            }
+            
+            .about-stats {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            
+            .stat-item {
+                flex: 1 1 80px;
+            }
+            
+            .stat-number {
+                font-size: 1.6rem;
+            }
+            
+            .stat-label {
+                font-size: 0.8rem;
+            }
+            
+            .quote-box {
+                padding: 20px;
+                margin-top: 20px;
+            }
+            
+            .quote-text {
+                font-size: 0.95rem;
+            }
+            
+            .testimonial-card {
+                padding: 25px;
+            }
+            
+            .testimonial-text {
+                font-size: 0.95rem;
+            }
+            
+            .contact-info h2 {
+                font-size: 1.5rem;
+            }
+            
+            .contact-info > p {
+                font-size: 0.95rem;
+            }
+            
+            .contact-item i {
+                width: 40px;
+                height: 40px;
+                font-size: 0.9rem;
+            }
+            
+            .social-links a {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            
+            .contact-form {
+                padding: 25px 20px;
+            }
+            
+            .form-group {
+                margin-bottom: 15px;
+            }
+            
+            .form-group label {
+                font-size: 0.9rem;
+            }
+            
+            .form-group input,
+            .form-group textarea {
+                padding: 12px 14px;
+                font-size: 0.95rem;
+            }
+            
+            .contact-form .btn {
+                padding: 12px 24px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 25px;
+            }
+            
+            .footer-about .logo {
+                justify-content: center;
+            }
+            
+            .footer-about p {
+                font-size: 0.9rem;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .footer-links h4 {
+                font-size: 1rem;
+            }
+            
+            .footer-links ul li a {
+                font-size: 0.9rem;
+            }
+            
+            .footer-bottom {
+                font-size: 0.8rem;
+                padding-top: 20px;
+            }
+            
+            .back-to-top {
+                bottom: 15px;
+                right: 15px;
+                width: 42px;
+                height: 42px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Small Phones (480px and below) */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 12px;
+            }
+            
+            .header-container {
+                padding: 10px 12px;
+            }
+            
+            .logo-icon {
+                font-size: 1.4rem;
+            }
+            
+            .logo-text {
+                font-size: 1rem;
+            }
+            
+            .hero {
+                padding: 80px 12px 40px;
+            }
+            
+            .hero-badge {
+                font-size: 0.7rem;
+                padding: 4px 12px;
+            }
+            
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .hero-buttons .btn {
+                padding: 11px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .section-subtitle {
+                font-size: 0.9rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .products {
+                padding: 50px 12px;
+            }
+            
+            .products-grid {
+                gap: 20px;
+            }
+            
+            .product-image {
+                height: 200px;
+            }
+            
+            .product-content {
+                padding: 20px;
+            }
+            
+            .product-title {
+                font-size: 1.2rem;
+            }
+            
+            .product-description {
+                font-size: 0.9rem;
+            }
+            
+            .product-price {
+                font-size: 1.1rem;
+            }
+            
+            .product-badge {
+                font-size: 0.7rem;
+                padding: 4px 10px;
+            }
+            
+            .why-us {
+                padding: 50px 12px;
+            }
+            
+            .feature-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 1.4rem;
+            }
+            
+            .feature-title {
+                font-size: 1rem;
+            }
+            
+            .feature-text {
+                font-size: 0.85rem;
+            }
+            
+            .about {
+                padding: 50px 12px;
+            }
+            
+            .about-content h2 {
+                font-size: 1.3rem;
+            }
+            
+            .about-content p {
+                font-size: 0.9rem;
+            }
+            
+            .about-stats {
+                gap: 15px;
+            }
+            
+            .stat-number {
+                font-size: 1.4rem;
+            }
+            
+            .stat-label {
+                font-size: 0.75rem;
+            }
+            
+            .quote-box {
+                padding: 15px;
+            }
+            
+            .quote-text {
+                font-size: 0.9rem;
+            }
+            
+            .quote-author {
+                font-size: 0.85rem;
+            }
+            
+            .testimonials {
+                padding: 50px 12px;
+            }
+            
+            .testimonial-card {
+                padding: 20px;
+            }
+            
+            .testimonial-stars {
+                font-size: 0.9rem;
+            }
+            
+            .testimonial-text {
+                font-size: 0.9rem;
+            }
+            
+            .testimonial-avatar {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .contact {
+                padding: 50px 12px;
+            }
+            
+            .contact-info h2 {
+                font-size: 1.3rem;
+            }
+            
+            .contact-info > p {
+                font-size: 0.9rem;
+            }
+            
+            .contact-item {
+                gap: 12px;
+                margin-bottom: 15px;
+            }
+            
+            .contact-item i {
+                width: 36px;
+                height: 36px;
+                font-size: 0.85rem;
+            }
+            
+            .contact-item-text h4 {
+                font-size: 0.95rem;
+            }
+            
+            .contact-item-text p {
+                font-size: 0.85rem;
+            }
+            
+            .social-links a {
+                width: 36px;
+                height: 36px;
+                font-size: 0.9rem;
+            }
+            
+            .contact-form {
+                padding: 20px 15px;
+            }
+            
+            .form-group label {
+                font-size: 0.85rem;
+            }
+            
+            .form-group input,
+            .form-group textarea {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .form-group textarea {
+                min-height: 100px;
+            }
+            
+            .contact-form .btn {
+                padding: 11px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .footer {
+                padding: 30px 12px 15px;
+            }
+            
+            .footer-grid {
+                gap: 20px;
+            }
+            
+            .footer-about p {
+                font-size: 0.85rem;
+            }
+            
+            .footer-links h4 {
+                font-size: 0.95rem;
+                margin-bottom: 15px;
+            }
+            
+            .footer-links ul li {
+                margin-bottom: 10px;
+            }
+            
+            .footer-links ul li a {
+                font-size: 0.85rem;
+            }
+            
+            .footer-bottom {
+                font-size: 0.75rem;
+            }
+            
+            .back-to-top {
+                bottom: 12px;
+                right: 12px;
+                width: 38px;
+                height: 38px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Extra Small Phones (360px and below) */
+        @media (max-width: 360px) {
+            .hero h1 {
+                font-size: 1.3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 0.85rem;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+            }
+            
+            .product-image {
+                height: 180px;
+            }
+            
+            .product-title {
+                font-size: 1.1rem;
+            }
+            
+            .about-stats {
+                flex-direction: column;
+            }
+            
+            .stat-item {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         HEADER
+    ============================================ -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-seedling logo-icon"></i>
+                <div>
+                    <div class="logo-text">Terroir Azilal</div>
+                    <div class="logo-tagline">Miel & Safran d'Exception</div>
+                </div>
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#produits">Produits</a></li>
+                    <li><a href="#apropos">À Propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-btn" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+        
+        <div class="mobile-nav">
+            <a href="#accueil">Accueil</a>
+            <a href="#produits">Produits</a>
+            <a href="#apropos">À Propos</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </header>
+
+    <!-- ============================================
+         HERO SECTION
+    ============================================ -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <span class="hero-badge">Coopérative Artisanale</span>
+            <h1>Or Pur des <span>Monts de l'Atlas</span><br>Miel & Safran</h1>
+            <p class="hero-subtitle">
+                Récolte artisanale, tradition et excellence de notre coopérative à votre table. 
+                Découvrez des produits d'exception issus du terroir marocain.
+            </p>
+            <div class="hero-buttons">
+                <a href="#produits" class="btn btn-primary">Découvrir nos Produits</a>
+                <a href="#contact" class="btn btn-outline" style="color: white; border-color: white;">Nous Contacter</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PRODUCTS SECTION
+    ============================================ -->
+    <section class="products" id="produits">
+        <div class="container">
+            <h2 class="section-title">Nos Produits Phares</h2>
+            <p class="section-subtitle">
+                Deux trésors de la nature, récoltés avec soin par nos producteurs locaux et transformés selon des méthodes traditionnelles.
+            </p>
+            
+            <div class="products-grid">
+                <!-- Honey Card -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Ensemble de maquettes de pots de miel et de fleurs.jpeg" alt="Miel sauvage de fleurs sauvages">
+                        <span class="product-badge">100% Naturel</span>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Miel de Fleurs Sauvages</h3>
+                        <p class="product-description">
+                            Miel cru et non filtré, récolté à partir de fleurs sauvages du Haut Atlas. 
+                            Arôme riche et goût délicat aux notes florales.
+                        </p>
+                        <div class="product-footer">
+                            <span class="product-price">À partir de 12€ <span>/ pot 250g</span></span>
+                            <a href="#contact" class="btn btn-primary">Découvrir</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Saffron Card -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="Red Saffron Organic, Crocus Sativus, Moroccan saffron, Natural PDO saffron from Taliouine in Morocco.jpeg" alt="Safran premium de Taliouine">
+                        <span class="product-badge">Premium</span>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Safran Premium – Couma</h3>
+                        <p class="product-description">
+                            Fils de safran cueillis à la main avec une couleur et un arôme intenses. 
+                            Sourcé directement auprès de nos cultivateurs locaux.
+                        </p>
+                        <div class="product-footer">
+                            <span class="product-price">À partir de 18€ <span>/ gramme</span></span>
+                            <a href="#contact" class="btn btn-primary">Découvrir</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us">
+        <div class="container">
+            <h2 class="section-title">Pourquoi Nous Choisir ?</h2>
+            <p class="section-subtitle">
+                Notre engagement envers la qualité et l'authenticité guides chaque étape de notre production.
+            </p>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="feature-title">100% Naturel</h3>
+                    <p class="feature-text">
+                        Produits sans additifs ni conservateurs. Récolte respectueuse de l'environnement.
+                    </p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="feature-title">Direct des Producteurs</h3>
+                    <p class="feature-text">
+                        Achat direct aux cultivateurs, garantissant un revenu équitable à nos communautés.
+                    </p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 class="feature-title">Éthiquement Sourcé</h3>
+                    <p class="feature-text">
+                        Pratiques durables qui préservent les traditions et protègent notre écosystème.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ABOUT SECTION
+    ============================================ -->
+    <section class="about" id="apropos">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="What should new beekeepers know_.jpeg" alt="Apiculteur au travail dans l'Atlas">
+                </div>
+                
+                <div class="about-content">
+                    <h2>Notre Mission</h2>
+                    <p>
+                        Terroir Azilal est une coopérative née de la passion pour notre terre et ses trésors cachés. 
+                        Fondée en 2018, nous réunissons plus de 50 familles d'apiculteurs et de cultivateurs de safran 
+                        dans la région de Azilal, au cœur du Maroc.
+                    </p>
+                    <p>
+                        Notre mission est double : offrir des produits d'exception à nos clients tout en empowerant 
+                        nos communautés locales à travers des pratiques durables et un commerce équitable.
+                    </p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Familles Productrices</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Villages</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">5</div>
+                            <div class="stat-label">Années d'Excellence</div>
+                        </div>
+                    </div>
+                    
+                    <div class="quote-box">
+                        <p class="quote-text">
+                            "Le miel que nous produisons n'est pas seulement une douceur, c'est le fruit de notre travail 
+                            et de notre amour pour cette terre."
+                        </p>
+                        <p class="quote-author">– Fatima Zahra, Apicultrice</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         TESTIMONIALS SECTION
+    ============================================ -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Ce Que Disent Nos Clients</h2>
+            <p class="section-subtitle">
+                La satisfaction de nos clients est notre plus belle récompense.
+            </p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Un miel exceptionnel ! La texture, l'arôme... On retrouve vraiment le goût du Terroir marocain. 
+                        Je ne peux plus m'en passer pour mon petit-déjeuner."
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Marie Laurent" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h4>Marie Laurent</h4>
+                            <span>Paris, France</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Le safran est d'une qualité remarquable. Couleur intense, parfum délicat. 
+                        On sent la différence avec ce qu'on trouve en超市. Bravo pour cette authenticité !"
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Jean-Baptiste Martin" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h4>Jean-Baptiste Martin</h4>
+                            <span>Lyon, France</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "J'adore l'histoire derrière ces produits. Savoir que j'aide des familles locales tout en 
+                        savourant des produits de qualité, c'est exactement ce que je recherchais."
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sophie Klein" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h4>Sophie Klein</h4>
+                            <span>Bruxelles, Belgique</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CONTACT SECTION
+    ============================================ -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Contactez-Nous</h2>
+                    <p>
+                        Une question sur nos produits ? Vous souhaitez passer une commande en gros ou en savoir plus 
+                        sur notre coopérative ? N'hésitez pas à nous contacter.
+                    </p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div class="contact-item-text">
+                                <h4>Email</h4>
+                                <p>contact@tresoors-atlas.ma</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div class="contact-item-text">
+                                <h4>Téléphone</h4>
+                                <p>+212 5 24 00 00 00</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="contact-item-text">
+                                <h4>Adresse</h4>
+                                <p> boulvard Ahmed El Hansali Province de Azilal, Maroc</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <div class="form-success" id="formSuccess">
+                        <i class="fas fa-check-circle"></i>
+                        Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.
+                    </div>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Votre Nom *</label>
+                            <input type="text" id="name" name="name" required placeholder="Jean Dupont">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Votre Email *</label>
+                            <input type="email" id="email" name="email" required placeholder="jean@exemple.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Votre Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Comment pouvons-nous vous aider ?"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Envoyer ma Demande
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+    ============================================ -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo">
+                        <i class="fas fa-seedling logo-icon"></i>
+                        <div>
+                            <div class="logo-text">Terroir Azilal</div>
+                        </div>
+                    </a>
+                    <p>
+                        Coopérative artisanale spécialisée dans la production et la commercialisation 
+                        de miel de fleurs sauvages et de safran premium du Haut Atlas marocain.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#produits">Produits</a></li>
+                        <li><a href="#apropos">À Propos</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Produits</h4>
+                    <ul>
+                        <li><a href="#produits">Miel de Fleurs</a></li>
+                        <li><a href="#produits">Safran Premium</a></li>
+                        <li><a href="#contact">Commande en Gros</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Informations</h4>
+                    <ul>
+                        <li><a href="#">Mentions Légales</a></li>
+                        <li><a href="#">Politique de Livraison</a></li>
+                        <li><a href="#">Conditions Générales</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 Terroir Azilal. Tous droits réservés. | Fait avec <i class="fas fa-heart" style="color: var(--color-primary);"></i> au Maroc</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" aria-label="Retour en haut">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ============================================
+         JAVASCRIPT
+    ============================================ -->
+    <script>
+        // ============================================
+        // MOBILE MENU TOGGLE
+        // ============================================
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const mobileNav = document.querySelector('.mobile-nav');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav a');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+
+        // ============================================
+        // SMOOTH SCROLLING FOR ANCHOR LINKS
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ============================================
+        // BACK TO TOP BUTTON
+        // ============================================
+        const backToTopBtn = document.querySelector('.back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ============================================
+        // HEADER SCROLL EFFECT
+        // ============================================
+        const header = document.querySelector('header');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(253, 248, 240, 0.98)';
+            } else {
+                header.style.background = 'rgba(253, 248, 240, 0.95)';
+            }
+        });
+
+        // ============================================
+        // CONTACT FORM VALIDATION & SUBMISSION
+        // ============================================
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Basic validation
+            if (name.length < 2) {
+                alert('Veuillez entrer un nom valide.');
+                return;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Veuillez entrer une adresse email valide.');
+                return;
+            }
+
+            // Simulate form submission
+            console.log('Form submitted:', { name, email, message });
+
+            // Show success message
+            formSuccess.classList.add('show');
+
+            // Reset form
+            contactForm.reset();
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                formSuccess.classList.remove('show');
+            }, 5000);
+        });
+
+        // ============================================
+        // SCROLL ANIMATIONS (Intersection Observer)
+        // ============================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.product-card, .testimonial-card, .feature-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
